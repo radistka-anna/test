@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #242424;
+    --text-primary: #f5f5f0;
+    --text-secondary: #a8a8a0;
+    --accent: #d4d4c8;
+    --accent-hover: #e8e8e0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+}
+
+section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+section:nth-child(1) { animation-delay: 0.1s; }
+section:nth-child(2) { animation-delay: 0.2s; }
+section:nth-child(3) { animation-delay: 0.3s; }
+section:nth-child(4) { animation-delay: 0.4s; }
+section:nth-child(5) { animation-delay: 0.5s; }
+section:nth-child(6) { animation-delay: 0.6s; }
+section:nth-child(7) { animation-delay: 0.7s; }
+section:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+
+h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.hero {
+    margin-bottom: 100px;
+    padding-top: 40px;
+}
+
+.hero .title {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+.hero .positioning {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.contact-link,
+.email-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.contact-link::after,
+.email-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-hover);
+    transition: width 0.3s ease;
+}
+
+.contact-link:hover,
+.email-link:hover {
+    color: var(--accent-hover);
+}
+
+.contact-link:hover::after,
+.email-link:hover::after {
+    width: 100%;
+}
+
+.credibility .role {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.role-block {
+    margin-bottom: 40px;
+}
+
+.role-block:last-child {
+    margin-bottom: 0;
+}
+
+.company {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.company-list {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.earlier h3 {
+    color: var(--text-secondary);
+}
+
+.achievement-list li {
+    margin-bottom: 16px;
+}
+
+.metric {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.education .degree {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.education .institution {
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.education .major {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.contact {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--bg-secondary);
+}
+
+.contact p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.contact .email-link {
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 60px 20px 80px;
+    }
+
+    section {
+        margin-bottom: 60px;
+    }
+
+    .hero {
+        margin-bottom: 80px;
+        padding-top: 20px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    li {
+        font-size: 0.9rem;
+    }
+}
